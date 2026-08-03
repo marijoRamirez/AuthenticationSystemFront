@@ -1,0 +1,14 @@
+{
+  "/api": {
+    "target": "http://localhost:5280",
+    "secure": false,
+    "changeOrigin": true,
+    "logLevel": "debug"
+  },
+  "/register": {
+    "target": "http://localhost:5280",
+    "secure": false,
+    "changeOrigin": true,
+    "logLevel": "debug"
+  }
+}

@@ -1,0 +1,36 @@
+<div class="page">
+  <header class="navbar">
+    <a class="brand" href="/">
+      <span>AuthSystem</span>
+    </a>
+    <button class="btn-logout" (click)="cerrarSesion()">Cerrar sesión</button>
+  </header>
+
+  <main class="content">
+    <div class="card">
+      <h1>Bienvenido</h1>
+      <h2>{{ nombre || 'Usuario' }}</h2>
+      <h2 class="email">{{ email || '—' }}</h2>
+
+      <div class="section">
+        <h3>Roles asignados</h3>
+        <div class="roles">
+          <span class="chip" *ngFor="let rol of roles">{{ rol }}</span>
+          <span class="muted" *ngIf="!roles.length">Sin roles.</span>
+        </div>
+      </div>
+
+      <div class="section token-section">
+        <div class="token-head">
+          <h3>Token JWT</h3>
+          <button class="copy-btn" (click)="copiarToken()">
+            {{ copied ? '✔ Copiado' : 'Copiar' }}
+          </button>
+        </div>
+        <code class="token">
+          {{ token || (loading ? 'Cargando…' : 'Sin token almacenado.') }}
+        </code>
+      </div>
+    </div>
+  </main>
+</div>

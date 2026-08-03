@@ -1,0 +1,76 @@
+<div class="overlay" (click)="onClose()">
+  <div class="modal" role="dialog" aria-modal="true" (click)="$event.stopPropagation()">
+    <button class="close-btn" (click)="onClose()" aria-label="Cerrar">×</button>
+
+    <ng-container *ngIf="!showSuccess; else successView">
+      <h2>Crear cuenta</h2>
+      <p class="subtitle">Completa tus datos para registrarte.</p>
+
+      <form [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
+        <div class="field">
+          <label for="nombre">Nombre completo</label>
+          <input
+            id="nombre"
+            type="text"
+            formControlName="NombreComplete"
+            placeholder="Ej. María Pérez"
+          />
+          <span
+            class="error"
+            *ngIf="f['NombreComplete'].invalid && f['NombreComplete'].touched"
+          >
+            Ingresa tu nombre completo.
+          </span>
+        </div>
+
+        <div class="field">
+          <label for="email">Correo electrónico</label>
+          <input
+            id="email"
+            type="email"
+            formControlName="Email"
+            placeholder="tucorreo@ejemplo.com"
+          />
+          <span
+            class="error"
+            *ngIf="f['Email'].invalid && f['Email'].touched"
+          >
+            Ingresa un correo válido.
+          </span>
+        </div>
+
+        <div class="field">
+          <label for="password">Contraseña</label>
+          <input
+            id="password"
+            type="password"
+            formControlName="Password"
+            placeholder="Mínimo 8 caracteres"
+          />
+          <span
+            class="error"
+            *ngIf="f['Password'].invalid && f['Password'].touched"
+          >
+            Mínimo 8 caracteres: al menos una mayúscula, una minúscula, un
+            número y un símbolo.
+          </span>
+        </div>
+
+        <p class="server-error" *ngIf="errorMessage">{{ errorMessage }}</p>
+
+        <button class="submit-btn" type="submit" [disabled]="loading">
+          {{ loading ? 'Registrando…' : 'Registrarme' }}
+        </button>
+      </form>
+    </ng-container>
+
+    <ng-template #successView>
+      <div class="success-box">
+        <span class="check">✓</span>
+        <h2>¡Registro exitoso!</h2>
+        <p>{{ successMessage }}</p>
+        <p class="hint">Te redirigimos a la página principal…</p>
+      </div>
+    </ng-template>
+  </div>
+</div>

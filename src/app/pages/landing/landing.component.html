@@ -1,0 +1,31 @@
+<div class="page">
+  <header class="navbar">
+    <span class="brand">Login</span>
+    <button *ngIf="logged" class="btn-ghost" (click)="irAUsuario()">Mi cuenta</button>
+  </header>
+
+  <main class="hero">
+    <div class="hero-card">
+      <h1>Bienvenido</h1>
+      <p class="tagline">
+        Elige una opción para registrarte o iniciar sesión.
+      </p>
+      <div class="actions">
+        <button class="btn btn-primary" (click)="openRegistro()">Registro</button>
+        <button class="btn btn-secondary" (click)="openLogin()">Login</button>
+      </div>
+    </div>
+  </main>
+
+  <app-registro-modal
+    *ngIf="showRegistro"
+    (close)="closeModals()"
+    (registered)="closeModals()"
+  ></app-registro-modal>
+
+  <app-login-modal
+    *ngIf="showLogin"
+    (close)="closeModals()"
+    (loggedIn)="irAUsuario()"
+  ></app-login-modal>
+</div>
